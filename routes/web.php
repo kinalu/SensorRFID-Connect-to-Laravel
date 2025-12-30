@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Lampu22Controller;
 use App\Http\Controllers\Dht22Controller;
+use App\Http\Controllers\RFIDController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,9 +35,8 @@ Route::get('/panel', function () {
 
 // Kirim data dari ESP
 Route::get('/update-data/{tmp}/{hmd}', [Dht22Controller::class, 'updateData']);
-
-// Ambil data ke dashboard
 Route::get('/get-data', [Dht22Controller::class, 'getData']);
-
-// Simpan nilai maksimal
 Route::post('/update-nilai-maksimal', [Dht22Controller::class, 'updateNilaiMaksimal']);
+
+Route::get('/rfid', [RFIDController::class, 'index']);
+
